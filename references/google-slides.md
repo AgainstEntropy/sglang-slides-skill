@@ -1,19 +1,28 @@
-# Native Google Slides editing
+# Native Google Slides workflow
 
-Use this workflow for in-place edits to an existing SGLang/RadixArk presentation.
-The live presentation is the source of truth, even when a local PPTX or build
-script exists. Do not overwrite newer online edits from a stale local artifact.
+## Choose the target before writing
+
+- **New RadixArk presentation from the template.** Use the user's template
+  link or search authorized Drive for the exact title
+  `MAKE A COPY | RadixArk Slide Templates`. Confirm the source by inspecting
+  the [dark/light layout pairs](radixark.md). If unavailable or ambiguous,
+  request the template link or access. Copy the template once to the intended
+  destination, verify the copy has a distinct ID, and use only the copy for
+  writes. Never edit the shared template.
+- **Existing talk.** Treat the live deck as the source of truth, even when a
+  local PPTX or build script exists. Edit only the requested pages in that
+  talk. A template supplied as a visual reference stays read-only.
 
 ## Access and scope
 
 - Discover the environment's authorized Slides read/write and Drive media/export
   tools. Follow an installed Google Slides skill's connector instructions when
   available; tool names and payload wrappers vary between environments.
-- Confirm the presentation identity from the user-provided link and a fresh read.
+- Confirm the target ID and title against a fresh read before writing.
   If access is unavailable, request the normal connection/authorization flow.
   Do not extract credentials or implement an ad hoc OAuth flow in this skill.
-- Modify the same presentation unless the user requests a copy. Do not change
-  sharing permissions or publish media merely to make embedding easier.
+- Keep the selected target throughout the edit. Do not change sharing
+  permissions or publish media merely to make embedding easier.
 - Resolve the requested pages by title/content, then retain their object IDs.
   Slide numbers are display positions, not stable identifiers. If titles are
   ambiguous, inspect their content or ask before writing.
@@ -32,18 +41,29 @@ script exists. Do not overwrite newer online edits from a stale local artifact.
    before making them; a request to restyle a diagram is not a request to rewrite
    its explanation or the whole talk.
 
-## Match the reference, not just its colors
+## Build a new talk in the template copy
+
+Match each planned slide to a rendered exemplar by role, density, and data or
+media needs. Duplicate those slides within the copy. Keep useful native objects
+and replace text in place, preserving mixed styles. Map each image, chart,
+portrait and video to keep, replace or remove. Verify the new IDs and order,
+then remove unused library pages from the copy. Renumber visible pages in
+talk order and check for old speaker notes, sample data and duplicate logos.
+Skip library cleanup on scoped edits to an existing talk.
+
+## Match the reference
 
 For "use the blocks from this other page", compare fill, outline, corner shape,
 padding, typography, alignment, and spacing. Prefer duplicating a suitable native
 element using supported tools, then changing its content and placement. Confirm
 that duplication preserved the relevant properties and did not carry stale links.
 
-Use the deck's existing visual language, or the house tokens for new content:
-`TINT2` / `ACC2` for a pale teal panel and its accent, `TINT` / `ACC` for the warm
-counterpart, `PANEL` for neutral grouping. Do not substitute saturated fills when
-the selected reference uses pale panels. Keep labels and connectors editable;
-do not flatten a simple diagram into a screenshot.
+Use the existing deck's visual language. When adding new house-style content,
+choose the [RadixArk family](radixark.md) for monochrome layouts with orange
+details, or the [SGLang system](../design-system.md) for pale teal and warm
+panels. Keep labels and connectors editable. Reuse the native footer logo
+where possible. For replacements use the matching supplied artwork through
+an authorized media path.
 
 Native editing pitfalls:
 
@@ -110,13 +130,28 @@ Native editing pitfalls:
    QA requirements from the active presentation tooling when applicable.
 3. Validate interactive media separately. Distinguish structural checks, visual
    checks, and playback checks; if one is unavailable, say so explicitly.
-4. Return the same presentation's link, preferably pointing to the changed page,
+4. Return the verified target link (the copy for a new talk, the original for
+   an in-place edit), preferably pointing to the changed page,
    plus a brief change summary and any remaining limitations. Use an actual native
    render for a preview, not the old PPTX. Do not claim local build files were
    synchronized unless that was requested and actually done.
 
 Keep private presentation IDs, uploaded samples, credentials, and generated
 snapshots out of commits to this reusable skill.
+
+## PowerPoint export
+
+When the user requests a PPTX, export the verified final presentation through
+authorized Drive export or the Google Slides PowerPoint download option.
+Confirm the presentation ID first so the export contains the finished talk
+and excludes the shared template library.
+
+Open the exported file and check slide count, order and text against the
+finished presentation. Compare rendered pages for font substitution, line
+wraps, background crops and logos. Flag any unsupported media or unverified
+behavior. If repairs are needed, fix the working deck and export again.
+Deliver the PPTX with the working deck link. If export is unavailable,
+report the limitation and keep the verified Slides deck as the source.
 
 ## API references
 
