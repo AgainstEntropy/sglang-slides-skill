@@ -1,25 +1,34 @@
-# sglang-slides-skill — a skill for building RadixArk/SGLang house-style pptx decks
+# SGLang and RadixArk slides
 
-A complete skill for generating RadixArk-style talk decks in Python (uv + python-pptx):
-design system + helper library + brand assets + a placeholder example deck with one slide per pattern.
+[Start with SKILL.md](SKILL.md) to choose a workflow for your presentation.
 
-**Start here: [`SKILL.md`](SKILL.md)** (the skill instructions, with the API cheat sheet and the hard rules).
+## RadixArk
 
-| File | Contents |
-|---|---|
-| [`SKILL.md`](SKILL.md) | The skill itself: workflow, API cheat sheet, hard rules |
-| [`design-system.md`](design-system.md) | Design system: canvas/grid, colors, type scale, the 9 layout patterns, QA process, asset registry |
-| [`sgl_deck.py`](sgl_deck.py) | python-pptx helper library (tokens are constants; `Deck` class + all helpers) |
-| [`examples/make_example.py`](examples/make_example.py) | Script that builds the placeholder example deck (just `uv run` it) |
-| `examples/example-deck.pptx` | **Placeholder example deck**: one slide per pattern — flip through it before starting a new deck |
-| `examples/example-deck.pdf` | The same deck as PDF — regenerate with `soffice --headless --convert-to pdf example-deck.pptx` |
-| `assets/` | sglang logo (wide and square), sgl-diffusion logo |
-| [`scripts/make_qr.py`](scripts/make_qr.py) | URL → brand-colored QR png |
+Use the official Google Slides template **MAKE A COPY | RadixArk Slide Templates**
+for new talks. The [native workflow](references/google-slides.md) explains how
+to find the template in Drive, copy it, edit matching dark or light slides
+and verify the result. For PowerPoint delivery, export the finished copy as
+PPTX. This keeps both formats aligned with the current template.
 
-The style tokens were reverse-engineered from the official RDXA deck
-(`~/RDXA/Slides/sglang-happyhour-7min.pptx`).
-First real use case: [`../sglang-diffusion/talks/amazon/pptx-src/build.py`](../sglang-diffusion/talks/amazon/pptx-src/build.py)
-(a 14-slide Amazon Robotics Lab talk).
+See the [layout index and logo guide](references/radixark.md) for slide
+selection and the [official PNG and SVG wordmarks](assets/radixark/).
+
+## SGLang
+
+Use [Deck](sgl_deck.py) and the [SGLang design system](design-system.md) for
+Python PPTX builds. Browse the example [PPTX](examples/example-deck.pptx)
+or [PDF](examples/example-deck.pdf). To rebuild it from the repository root,
+run `uv run examples/make_example.py`.
+
+The [project logos](assets/), [QR generator](scripts/make_qr.py) and
+[code card generator](scripts/carbonize.py) are included.
+
+## Existing Google Slides
+
+Provide the target link, pages to change and any style reference. The agent
+[edits the target in place](references/google-slides.md) and preserves unrelated
+slides. Native workflows require authorized Drive and Slides tools. The skill
+supplies no credentials. Check video playback and audience access separately.
 
 ## Register as a Claude Code skill (optional)
 

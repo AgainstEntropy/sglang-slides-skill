@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""sgl_deck — python-pptx helpers that encode the SGLang / RadixArk slide design system.
+"""sgl_deck — python-pptx helpers that encode the SGLang slide design system.
+
+For RadixArk decks, follow the official Google Slides workflow in references/radixark.md.
 
 Import from a build script (PEP 723 + `uv run`):
 
